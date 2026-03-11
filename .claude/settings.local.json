@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:openapi.wildberries.ru)",
+      "WebFetch(domain:dev.wildberries.ru)",
+      "Bash(npm install:*)",
+      "Bash(npx next:*)",
+      "Bash(curl -s -X POST http://localhost:3099/api/wb/content/v2/get/cards/list \\\\\n  -H \"Authorization: Bearer test-token\" \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d '{\"settings\":{\"cursor\":{\"limit\":2},\"filter\":{\"withPhoto\":-1}}}' 2>&1)",
+      "Bash(curl -v -X POST http://localhost:3099/api/wb/content/v2/get/cards/list \\\\\n  -H \"Authorization: Bearer test-token\" \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d \"{\\\\\"settings\\\\\":{\\\\\"cursor\\\\\":{\\\\\"limit\\\\\":2},\\\\\"filter\\\\\":{\\\\\"withPhoto\\\\\":-1}}}\" 2>&1)",
+      "Bash(curl -s --noproxy localhost -X POST http://localhost:3099/api/wb/content/v2/get/cards/list \\\\\n  -H \"Authorization: Bearer test-token\" \\\\\n  -H \"Content-Type: application/json\" \\\\\n  -d \"{\\\\\"settings\\\\\":{\\\\\"cursor\\\\\":{\\\\\"limit\\\\\":2},\\\\\"filter\\\\\":{\\\\\"withPhoto\\\\\":-1}}}\" 2>&1 | head -c 800)",
+      "Bash(taskkill //F //IM node.exe 2>/dev/null; true)",
+      "Bash(npx shadcn@latest init -d 2>&1)"
+    ]
+  }
+}
