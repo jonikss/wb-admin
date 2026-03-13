@@ -42,3 +42,6 @@ next-env.d.ts
 
 # mock db
 /data/db.json
+
+# mock uploads
+/public/uploads

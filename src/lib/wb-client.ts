@@ -157,6 +157,42 @@ export async function getTags(): Promise<{
   return request(`${CONTENT_URL}/content/v2/tags`);
 }
 
+// --- Media API ---
+
+export async function uploadMediaFile(
+  nmId: number,
+  photoNumber: number,
+  file: File
+): Promise<WbContentResponse> {
+  const formData = new FormData();
+  formData.append("uploadfile", file);
+
+  const res = await fetch(`${CONTENT_URL}/content/v3/media/file`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${TOKEN}`,
+      "X-Nm-Id": nmId.toString(),
+      "X-Photo-Number": photoNumber.toString(),
+    },
+    body: formData,
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`WB API error ${res.status}: ${body}`);
+  }
+  return res.json();
+}
+
+export async function saveMediaByUrls(
+  nmId: number,
+  urls: string[]
+): Promise<WbContentResponse> {
+  return request(`${CONTENT_URL}/content/v3/media/save`, {
+    method: "POST",
+    body: JSON.stringify({ nmId, data: urls }),
+  });
+}
+
 // --- Prices API ---
 
 export async function getGoodsWithPrices(params?: {

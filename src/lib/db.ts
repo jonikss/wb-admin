@@ -1,4 +1,5 @@
 import { JSONFilePreset } from "lowdb/node";
+import { mkdirSync } from "fs";
 import type { WbDatabase, WbCard } from "@/types/wb";
 
 function generateUUID(): string {
@@ -274,6 +275,7 @@ let dbInstance: Awaited<
 
 export async function getDb() {
   if (!dbInstance) {
+    mkdirSync("data", { recursive: true });
     dbInstance = await JSONFilePreset<WbDatabase>(
       "data/db.json",
       defaultData
